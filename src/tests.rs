@@ -1,11 +1,21 @@
-use super::*;
 use crate::{
 	keccak::{keccak_256, KeccakHasher},
-	EIP1186Layout,
+	EIP1186Layout, StorageProof,
 };
 use hex_literal::hex;
-use primitive_types::H256;
-use trie_db::{Trie, TrieDBBuilder, TrieDBMutBuilder, TrieMut};
+use primitive_types::{H256, U256};
+use rlp::{Decodable, Rlp};
+use rlp_derive::RlpDecodable;
+use trie_db::{Trie, TrieDBBuilder};
+
+/// The ethereum account stored in the global state trie.
+#[derive(RlpDecodable, Debug)]
+struct Account {
+	nonce: u64,
+	balance: U256,
+	storage_root: H256,
+	code_hash: H256,
+}
 
 #[test]
 fn test_can_verify_eip_1186_proofs() {
@@ -29,39 +39,17 @@ fn test_can_verify_eip_1186_proofs() {
 	let result = trie.get(&key).unwrap().unwrap();
 
 	// the raw account data stored in the state proof:
+	let account = Account::decode(&Rlp::new(&result)).unwrap();
+
+	// some assertions about the account data in the state root.
+	assert_eq!(account.balance, U256::from(&hex!("4ef05b2fe9d8c8")[..]));
 	assert_eq!(
-        result,
-        hex!("f84b10874ef05b2fe9d8c8a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421a0c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470")
-    )
-}
-
-#[test]
-fn test_go_ethereum_compatibility() {
-	let items = vec![
-		(b"do".to_vec(), b"verb".to_vec()),
-		(b"ether".to_vec(), b"wookiedoo".to_vec()),
-		(b"horse".to_vec(), b"stallion".to_vec()),
-		(b"shaman".to_vec(), b"horse".to_vec()),
-		(b"doge".to_vec(), b"coin".to_vec()),
-		(b"ether".to_vec(), b"".to_vec()),
-		(b"dog".to_vec(), b"puppy".to_vec()),
-		(b"shaman".to_vec(), b"".to_vec()),
-	];
-	let mut db = MemoryDB::<KeccakHasher>::default();
-	let mut root = H256::default();
-	let new  = root.clone();
-	let mut trie_db =
-		TrieDBMutBuilder::<EIP1186Layout<_>>::new(&mut db, &mut root).build();
-
-	dbg!(hex::encode(new.as_ref()));
-
-	for (key, value) in items {
-        println!("{:?}", String::from_utf8(key.clone()));
-		assert!(trie_db.insert(&key, &value).unwrap().is_none());
-	}
-
-	let root = trie_db.root().as_fixed_bytes();
-	let expected = hex!("5991bb8c6514148a29db676a14ac506cd2cd5775ace63c30a4fe457715e9ac84");
-
-	assert_eq!(*root, expected);
+		account.code_hash,
+		H256::from(hex!("c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"))
+	);
+	assert_eq!(
+		account.storage_root,
+		H256::from(hex!("56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"))
+	);
+	assert_eq!(account.nonce, 0x10);
 }
