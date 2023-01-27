@@ -1,11 +1,11 @@
-use ethereum_consensus::bellatrix::mainnet::{
-    SYNC_COMMITTEE_SIZE,
-};
-use ethereum_consensus::bellatrix::{SyncCommittee};
-
-
 #[derive(Default, Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Response {
-    pub(crate) data: SyncCommittee<SYNC_COMMITTEE_SIZE>,
+    pub(crate) data: NodeSyncCommittee,
     execution_optimistic: bool,
+}
+
+#[derive(Default, Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct NodeSyncCommittee {
+    pub validators: Vec<String>,
+    pub validator_aggregates: Vec<Vec<String>>,
 }
