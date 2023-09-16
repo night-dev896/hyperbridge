@@ -19,10 +19,7 @@ use ismp::messaging::ConsensusMessage;
 use tesseract_primitives::{ByzantineHandler, ChallengePeriodStarted, IsmpHost};
 
 #[async_trait::async_trait]
-impl<T> ByzantineHandler for ParachainHost<T>
-where
-    T: subxt::Config,
-{
+impl ByzantineHandler for ParachainHost {
     async fn query_consensus_message(
         &self,
         _challenge_event: ChallengePeriodStarted,
