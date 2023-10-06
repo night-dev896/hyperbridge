@@ -13,8 +13,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Implementation of the ethereum beacon consensus client for ISMP
-// Ensure we're `no_std` when compiling for Wasm.
+//! ISMP Consensus Client for the Beacon Chain's Sync Committee Consensus Protocol.
+
 #![cfg_attr(not(feature = "std"), no_std)]
 #![allow(unused_variables)]
 
