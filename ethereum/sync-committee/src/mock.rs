@@ -1,20 +1,21 @@
-use anyhow::anyhow;
+use anyhow::{anyhow, Error};
 use codec::Encode;
 use consensus_client::types::ConsensusState;
 use futures::stream;
 use ismp::{
 	consensus::{ConsensusStateId, StateMachineId},
 	events::Event,
-	messaging::Message,
+	messaging::{CreateConsensusState, Message},
 	router::Get,
 };
+use primitive_types::H256;
 use std::{
 	sync::{Arc, Mutex},
 	time::Duration,
 };
 use tesseract_primitives::{
-	BoxStream, ByzantineHandler, ChallengePeriodStarted, IsmpHost, IsmpProvider, Query, Reconnect,
-	StateMachineUpdated,
+	BoxStream, ByzantineHandler, IsmpHost, IsmpProvider, NonceProvider, Query, Reconnect,
+	Signature, StateMachineUpdated,
 };
 
 #[derive(Clone)]
@@ -36,7 +37,7 @@ impl MockHost {
 impl ByzantineHandler for MockHost {
 	async fn query_consensus_message(
 		&self,
-		_challenge_event: ChallengePeriodStarted,
+		_challenge_event: StateMachineUpdated,
 	) -> Result<ismp::messaging::ConsensusMessage, anyhow::Error> {
 		Err(anyhow!("No consensus messages"))
 	}
@@ -60,6 +61,10 @@ impl IsmpHost for MockHost {
 		I: IsmpHost + IsmpProvider + Clone + 'static,
 	{
 		Ok(Box::pin(stream::pending()))
+	}
+
+	async fn get_initial_consensus_state(&self) -> Result<Option<CreateConsensusState>, Error> {
+		todo!()
 	}
 }
 
@@ -107,7 +112,7 @@ impl IsmpProvider for MockHost {
 		_at: u64,
 		_keys: Vec<Query>,
 	) -> Result<Vec<u8>, anyhow::Error> {
-		todo!()
+		Ok(Default::default())
 	}
 
 	async fn query_responses_proof(
@@ -115,7 +120,7 @@ impl IsmpProvider for MockHost {
 		_at: u64,
 		_keys: Vec<Query>,
 	) -> Result<Vec<u8>, anyhow::Error> {
-		todo!()
+		Ok(Default::default())
 	}
 
 	async fn query_state_proof(
@@ -123,7 +128,7 @@ impl IsmpProvider for MockHost {
 		_at: u64,
 		_keys: Vec<Vec<u8>>,
 	) -> Result<Vec<u8>, anyhow::Error> {
-		todo!()
+		Ok(Default::default())
 	}
 
 	async fn query_ismp_events(
@@ -131,10 +136,6 @@ impl IsmpProvider for MockHost {
 		_previous_height: u64,
 		_event: StateMachineUpdated,
 	) -> Result<Vec<Event>, anyhow::Error> {
-		todo!()
-	}
-
-	async fn query_pending_get_requests(&self, _height: u64) -> Result<Vec<Get>, anyhow::Error> {
 		todo!()
 	}
 
@@ -166,6 +167,45 @@ impl IsmpProvider for MockHost {
 	}
 
 	async fn submit(&self, _messages: Vec<Message>) -> Result<(), anyhow::Error> {
+		todo!()
+	}
+
+	fn request_commitment_full_key(&self, commitment: H256) -> Vec<u8> {
+		Default::default()
+	}
+
+	fn request_receipt_full_key(&self, commitment: H256) -> Vec<u8> {
+		Default::default()
+	}
+
+	fn response_commitment_full_key(&self, commitment: H256) -> Vec<u8> {
+		Default::default()
+	}
+
+	fn response_receipt_full_key(&self, commitment: H256) -> Vec<u8> {
+		Default::default()
+	}
+
+	fn address(&self) -> Vec<u8> {
+		Default::default()
+	}
+
+	fn sign(&self, msg: &[u8]) -> Signature {
+		todo!()
+	}
+
+	async fn initialize_nonce(&self) -> Result<NonceProvider, Error> {
+		todo!()
+	}
+
+	fn set_nonce_provider(&mut self, nonce_provider: NonceProvider) {
+		todo!()
+	}
+
+	async fn set_initial_consensus_state(
+		&self,
+		message: CreateConsensusState,
+	) -> Result<(), Error> {
 		todo!()
 	}
 }
