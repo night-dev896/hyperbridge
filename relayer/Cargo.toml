@@ -13,12 +13,13 @@ primitives = { package = "tesseract-primitives", path = "../primitives" }
 messaging = { package = "tesseract-messaging", path = "../messaging" }
 fisherman = { package = "tesseract-fisherman", path = "../fisherman" }
 tesseract-evm = { path = "../ethereum/evm" }
-tesseract-polygon-pos = { path = "../ethereum/polygon-pos" }
-tesseract-bnb-pos = { path = "../ethereum/bnb-pos" }
+#tesseract-polygon-pos = { path = "../ethereum/polygon-pos" }
+tesseract-bsc-pos = { path = "../ethereum/bsc-pos" }
 tesseract-sync-committee = { path = "../ethereum/sync-committee" }
 tesseract-beefy = { path = "../substrate/beefy/naive" }
 transaction-payment = { path = "../payments" }
 telemetry-server = { path = "../telemetry" }
+tesseract-any-client = { path = "../tesseract-any-client" }
 
 # polytope labs
 ismp.workspace = true
@@ -28,6 +29,9 @@ ismp-sync-committee.workspace = true
 # crates.io
 log = "0.4.19"
 env_logger = "0.10.0"
+hex = "0.4.3"
+
+tracing-subscriber = { version = "0.3.18", features = ["env-filter"] }
 anyhow = "1.0.71"
 futures = "0.3.28"
 serde = { version = "1.0.164", features = ["derive"] }
@@ -43,3 +47,4 @@ sp-core = { workspace = true, features = ["full_crypto"] }
 
 [features]
 consensus = []
+sepolia = ["tesseract-sync-committee/sepolia"]
