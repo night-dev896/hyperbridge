@@ -27,6 +27,7 @@ alloy-sol-macro = { workspace = true }
 alloy-sol-types = { workspace = true }
 
 pallet-ismp-host-executive = { workspace = true }
+token-gateway-primitives = { workspace = true }
 
 [features]
 default = ["std"]
@@ -44,5 +45,6 @@ std = [
     "anyhow/std",
     "alloy-primitives/std",
     "pallet-ismp-host-executive/std",
+    "token-gateway-primitives/std"
 ]
 try-runtime = []
