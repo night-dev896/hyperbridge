@@ -10,6 +10,7 @@ pub use i_rollup::*;
 	non_camel_case_types
 )]
 pub mod i_rollup {
+	pub use super::super::shared_types::*;
 	#[allow(deprecated)]
 	fn __abi() -> ::ethers::core::abi::Abi {
 		::ethers::core::abi::ethabi::Contract {
@@ -3057,39 +3058,6 @@ pub mod i_rollup {
 		Hash,
 	)]
 	pub struct ZombieLatestStakedNodeReturn(pub u64);
-	///`GlobalState(bytes32[2],uint64[2])`
-	#[derive(
-		Clone,
-		::ethers::contract::EthAbiType,
-		::ethers::contract::EthAbiCodec,
-		Default,
-		Debug,
-		PartialEq,
-		Eq,
-		Hash,
-	)]
-	pub struct GlobalState {
-		pub bytes_32_vals: [[u8; 32]; 2],
-		pub u_64_vals: [u64; 2],
-	}
-	///`Staker(uint256,uint64,uint64,uint64,bool)`
-	#[derive(
-		Clone,
-		::ethers::contract::EthAbiType,
-		::ethers::contract::EthAbiCodec,
-		Default,
-		Debug,
-		PartialEq,
-		Eq,
-		Hash,
-	)]
-	pub struct Staker {
-		pub amount_staked: ::ethers::core::types::U256,
-		pub index: u64,
-		pub latest_staked_node: u64,
-		pub current_challenge: u64,
-		pub is_staked: bool,
-	}
 	///`Node(bytes32,bytes32,bytes32,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,
 	/// bytes32)`
 	#[derive(
